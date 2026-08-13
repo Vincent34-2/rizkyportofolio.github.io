@@ -23,7 +23,7 @@ const achievements = [
 const STATS = [
   { value: '4.00', label: 'Cumulative\nGPA' },
   { value: '3+', label: 'Years of\nExperience' },
-  { value: '6th', label: 'Semester\nStudent' },
+  { value: 'Final', label: 'Semester\nStudent' },
 ];
 
 const CAPABILITIES = [
@@ -278,7 +278,7 @@ const AboutSection = memo(function AboutSection() {
               className="space-y-4 text-[15px] md:text-[15.5px] font-light text-black/60 leading-[1.88] max-w-[580px]"
             >
               <p>
-                I'm <strong className="text-black font-semibold">Rizky Dwi Isniyanto</strong>, a 6th-semester Information Systems student at Universitas Nusa Mandiri with a strong foundation in system development, business analysis, and data analysis.
+                I'm <strong className="text-black font-semibold">Rizky Dwi Isniyanto</strong>, a final year Information Systems student at Universitas Nusa Mandiri with a strong foundation in system development, business analysis, and data analysis.
               </p>
               <p>
                 Backed by over 3 years of professional working experience, I combine analytical thinking, technical skills, and practical problem-solving to design effective digital solutions and streamline organizational processes.
