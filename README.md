@@ -1,49 +1,51 @@
 # MotionFolio
 
-> Open-source animated portfolio starter for modern developers.
+> An open-source animated portfolio starter for modern developers.
 
-MotionFolio is an open-source animated portfolio starter built with React, Vite,
-Tailwind CSS, GSAP, Lenis, and an optional AI-powered terminal assistant. It helps
-developers build creative portfolio websites faster using reusable motion patterns,
-centralized content data, project case studies, smooth scrolling, and customizable
-sections.
+MotionFolio is an open-source animated portfolio starter built with React, Vite, Tailwind CSS, GSAP, Lenis, and an optional AI-powered terminal assistant.
 
-Instead of starting from a blank page, you fork the project, edit a few data files,
-swap the assets, and ship a polished animated portfolio.
+It helps developers create creative and interactive portfolio websites faster through reusable animation patterns, centralized content data, project case studies, smooth scrolling, and customizable sections.
+
+Instead of starting from scratch, you can fork the project, customize a few data files, replace the assets, and launch your own polished animated portfolio.
 
 ## Features
 
-- **React + Vite** for a fast dev server and optimized production builds.
-- **Tailwind CSS** utility-first styling with a typography plugin.
-- **GSAP animations** for entrance, scroll, and micro-interactions.
-- **ScrollTrigger** for scroll-linked timelines and pinned sections.
-- **Lenis smooth scrolling** integrated with GSAP/ScrollTrigger.
-- **Reusable animation patterns** centralized in `src/utils/gsapAnimate.jsx`.
-- **Centralized portfolio data** so content edits never touch layout code.
-- **Project case study pages** with gallery cards, detail routes, and modals.
-- **Optional AI-powered terminal assistant** with local commands plus an optional
-  LLM-backed chat.
-- **Responsive design** across mobile, tablet, and desktop.
-- **Accessibility-friendly motion**: respects the OS `prefers-reduced-motion`
-  setting in CSS and JS (Lenis, hero parallax, gallery, and shared GSAP helpers all
-  reduce or disable motion when requested).
+- **React + Vite** — Fast development server and optimized production builds.
+- **Tailwind CSS** — Utility-first styling with the typography plugin.
+- **GSAP Animations** — Smooth entrance animations, scroll effects, and micro-interactions.
+- **ScrollTrigger** — Scroll-linked animations and pinned sections.
+- **Lenis Smooth Scrolling** — Smooth scrolling integrated with GSAP and ScrollTrigger.
+- **Reusable Animation Patterns** — Centralized animation utilities in `src/utils/gsapAnimate.jsx`.
+- **Centralized Portfolio Data** — Update portfolio content without modifying layout components.
+- **Project Case Studies** — Project gallery cards, detail pages, and modals.
+- **Optional AI Terminal Assistant** — Local terminal commands with optional LLM-powered chat.
+- **Responsive Design** — Optimized for mobile, tablet, and desktop devices.
+- **Accessibility-Friendly Motion** — Respects the operating system's `prefers-reduced-motion` setting across CSS, JavaScript, Lenis, hero parallax, galleries, and shared GSAP utilities.
 
 ## Tech Stack
 
-- React 19
-- Vite
-- Tailwind CSS (+ `@tailwindcss/typography`)
-- GSAP + ScrollTrigger
-- Lenis
-- React Router
-- react-markdown, lucide-react, react-icons
+| Technology | Purpose |
+| --- | --- |
+| React 19 | UI library |
+| Vite | Development server and build tool |
+| Tailwind CSS | Styling |
+| GSAP | Animation library |
+| ScrollTrigger | Scroll-based animations |
+| Lenis | Smooth scrolling |
+| React Router | Client-side routing |
+| react-markdown | Markdown rendering |
+| lucide-react | Icon library |
+| react-icons | Additional icons |
 
 ## Prerequisites
 
-- Node.js 22 or newer
-- npm 10 or newer
+Make sure you have the following installed:
 
-## Installation
+- [Node.js](https://nodejs.org/) 22 or newer
+- npm 10 or newer
+- Git
+
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -64,7 +66,11 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (typically `http://localhost:5173`).
+Open the URL provided by Vite, usually:
+
+```text
+http://localhost:5173
+```
 
 ### 4. Build for production
 
@@ -72,7 +78,7 @@ Open the URL Vite prints (typically `http://localhost:5173`).
 npm run build
 ```
 
-The output is written to the `build/` folder.
+The production build will be generated in the `build/` directory.
 
 ### 5. Preview the production build
 
@@ -80,27 +86,31 @@ The output is written to the `build/` folder.
 npm run preview
 ```
 
-### 6. Pre-deploy check
+### 6. Run the pre-deployment check
 
 ```bash
 npm run check
 ```
 
-This runs the production build and audits production dependencies.
+This command builds the project and audits production dependencies.
 
-### Available scripts
+## Available Scripts
 
-- `npm run dev` — start the development server.
-- `npm run start` — alias for `npm run dev`.
-- `npm run build` — create a production build in `build/`.
-- `npm run preview` — preview the local production build.
-- `npm run check` — build + audit production dependencies.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run start` | Alias for the development server |
+| `npm run build` | Create a production build in `build/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run check` | Build the project and audit production dependencies |
 
 ## Environment Variables
 
-The AI terminal assistant is **optional**. Local terminal commands (`help`, `ls`,
-`cat <slug>`, etc.) always work without any keys. The AI chat only activates when an
-API key is present.
+The AI terminal assistant is optional.
+
+Local terminal commands such as `help`, `ls`, and `cat <slug>` work without an API key. AI-powered chat is enabled only when a valid API key is available.
+
+### Configure the AI assistant
 
 Create a `.env` file in the project root:
 
@@ -108,130 +118,160 @@ Create a `.env` file in the project root:
 VITE_CEREBRAS_API_KEY=your_key_here
 ```
 
-A legacy prefix is also read for backward compatibility:
+For backward compatibility, the project also supports the legacy environment variable:
 
 ```env
 REACT_APP_CEREBRAS_API_KEY=your_key_here
 ```
 
-> ⚠️ **Security warning — read this before deploying.**
-> Vite inlines every `VITE_*` (and here, `REACT_APP_*`) variable into the **client
-> bundle**. Any key you put in `.env` ships to the browser and is publicly readable
-> by anyone who opens your site. The direct-from-frontend call in
-> `src/services/cerebras.js` is **demo-only**. For production, route AI requests
-> through a server-side / serverless proxy that holds the key as a server secret.
-> See [`docs/ai-terminal.md`](docs/ai-terminal.md) and [`SECURITY.md`](SECURITY.md).
+### Security Warning
 
-Notes:
+**Never expose private API keys in frontend code or environment variables that are bundled into the client.**
 
-- No API key → local commands still work; AI responses are simply disabled.
-- AI responses activate only when one of the keys above is available.
+Vite exposes variables prefixed with `VITE_` to the browser. The legacy `REACT_APP_` variable used by this project is also read by the frontend, so it must be treated as publicly exposed.
+
+The direct API call in `src/services/cerebras.js` is intended for demonstration purposes only.
+
+For production deployments, route AI requests through a server-side or serverless proxy that securely stores the API key as a server secret.
+
+For more information, see:
+
+- [AI Terminal Documentation](docs/ai-terminal.md)
+- [Security Guidelines](SECURITY.md)
+
+**Notes:**
+
+- Without an API key, local terminal commands remain available.
+- AI-powered responses are disabled when no API key is configured.
+- Restart the development server after changing your `.env` file.
 
 ## Customization Guide
 
-You can change most content without touching layout or animation code. Full details
-are in [`docs/customization.md`](docs/customization.md). Quick reference:
+Most portfolio content can be customized without modifying the layout or animation code.
 
-- **Profile, experience, tech stack, projects, achievements, capabilities:**
-  `src/data/portfolioData.js`
-- **Generic placeholder/example content** to copy from:
-  `src/data/examplePortfolioData.js`
-- **Project gallery card metadata:** `src/data/projectMeta.js`
-- **Project case study details (used by `cat <slug>` and detail pages):**
-  `src/data/projectDetailsData.js`
-- **Navigable sections (navbar + chat):** `src/data/sectionRegistry.js`
-- **Custom per-project detail routes:** `src/projectDetails/projectRegistry.js`
-- **Theme/colors and fonts:** `tailwind.config.js` and `src/index.css`
-- **Reusable animations:** `src/utils/gsapAnimate.jsx`
-- **Terminal commands:** `COMMANDS` in `src/components/ChatWidget.jsx`
-- **AI assistant behavior/persona:** `src/services/aiContext.js` and
-  `src/services/cerebras.js`
+For detailed instructions, see the [Customization Guide](docs/customization.md).
 
-### Add a new project
+### Main Configuration Files
 
-1. Add card metadata in `src/data/projectMeta.js`.
-2. Add matching detail data with the same `slug` in `src/data/projectDetailsData.js`.
-3. (Optional) Create a custom detail component in `src/projectDetails/`.
-4. Register that component in `src/projectDetails/projectRegistry.js`.
+| File | Description |
+| --- | --- |
+| `src/data/portfolioData.js` | Profile, experience, tech stack, projects, achievements, and capabilities |
+| `src/data/examplePortfolioData.js` | Generic placeholder content and example data |
+| `src/data/projectMeta.js` | Project gallery card metadata |
+| `src/data/projectDetailsData.js` | Project case study details |
+| `src/data/sectionRegistry.js` | Navigable portfolio sections used by the navbar and chat |
+| `src/projectDetails/projectRegistry.js` | Custom project detail route registration |
+| `tailwind.config.js` | Tailwind theme configuration |
+| `src/index.css` | Global styles, colors, and typography |
+| `src/utils/gsapAnimate.jsx` | Reusable animation patterns |
+| `src/components/ChatWidget.jsx` | Local terminal commands and chat behavior |
+| `src/services/aiContext.js` | AI assistant context and persona |
+| `src/services/cerebras.js` | Cerebras API integration |
 
-### Add a new section
+### Add a New Project
+
+1. Add the project card metadata to `src/data/projectMeta.js`.
+2. Add the corresponding project details to `src/data/projectDetailsData.js`, using the same `slug`.
+3. Optionally, create a custom project detail component in `src/projectDetails/`.
+4. Register the custom component in `src/projectDetails/projectRegistry.js`.
+
+### Add a New Section
 
 1. Add the section to `src/data/sectionRegistry.js`.
-2. Ensure the rendered component has a matching `elementId`.
-3. The chat widget and intent router pick it up automatically.
+2. Ensure the rendered section component has a matching `elementId`.
+3. The chat widget and intent router will automatically recognize the registered section.
 
 ## Project Structure
 
 ```text
 .
 ├── index.html
-├── public/                 # static assets (images, og image, cv, favicon)
-├── docs/                   # customization, AI terminal, and roadmap docs
+├── public/                  # Static assets, images, CV, and favicon
+├── docs/                    # Customization, AI terminal, and roadmap docs
 ├── src/
-│   ├── components/         # UI sections and widgets
-│   │   └── projects/       # project gallery + detail modal
-│   ├── data/               # centralized content + example data
-│   ├── hooks/              # custom hooks (e.g., Lenis)
-│   ├── pages/              # route-level pages (Home)
-│   ├── projectDetails/     # custom per-project detail components + registry
-│   ├── services/           # AI context, Cerebras client, intent router
-│   └── utils/              # reusable animation + easing helpers
+│   ├── components/          # UI sections and widgets
+│   │   └── projects/        # Project gallery and detail modal
+│   ├── data/                # Centralized portfolio and example data
+│   ├── hooks/               # Custom hooks, including Lenis
+│   ├── pages/               # Route-level pages
+│   ├── projectDetails/       # Custom project detail components and registry
+│   ├── services/             # AI context, Cerebras client, and intent router
+│   └── utils/                # Reusable animation and easing utilities
 ├── tailwind.config.js
 ├── vite.config.js
-└── build/                  # production output (generated)
+└── build/                    # Generated production output
 ```
 
 ## Roadmap
 
-See [`docs/roadmap.md`](docs/roadmap.md) for the full list. Highlights:
+See the [Roadmap](docs/roadmap.md) for the full list of planned improvements.
 
-- Add a template mode with sample data toggle.
-- Add multiple theme presets.
-- Improve `prefers-reduced-motion` coverage.
+Highlights include:
+
+- Add a template mode with a sample data toggle.
+- Introduce multiple theme presets.
+- Improve `prefers-reduced-motion` support.
 - Extract reusable animation hooks.
 - Add more portfolio section examples.
-- Add a serverless proxy example for the AI terminal.
+- Provide a serverless proxy example for the AI assistant.
 - Add an accessibility audit checklist.
-- Add a performance optimization guide.
+- Create a performance optimization guide.
 
 ## Contributing
 
-Contributions are welcome! Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup,
-branch naming, coding style, and pull request guidelines, and follow our
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+Contributions are welcome!
 
-Good first contributions:
+Before contributing, please read the following guidelines:
+
+- [Contributing Guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+### Good First Contributions
 
 - Add a new theme preset.
-- Add a new reusable animation pattern.
-- Improve accessibility or `prefers-reduced-motion` coverage.
-- Add a serverless proxy example for the AI assistant.
+- Create a reusable animation pattern.
+- Improve accessibility or `prefers-reduced-motion` support.
+- Add an example serverless proxy for the AI assistant.
 
 ## Security
 
-`VITE_*` / `REACT_APP_*` environment variables are **exposed to the browser**. Never
-put private API keys directly in frontend code for production — use a server-side or
-serverless proxy. To report a vulnerability or for full guidance, see
-[`SECURITY.md`](SECURITY.md).
+Environment variables prefixed with `VITE_` are exposed to the browser. The legacy `REACT_APP_` variable used by this project is also accessible to the client.
 
-## Deploy
+**Do not store private API keys in frontend code or client-side environment variables.**
 
-Deploy the generated `build/` folder to any static host (Netlify, Vercel, Cloudflare
-Pages, GitHub Pages, etc.). Because this is an SPA, configure a rewrite/fallback so all
-routes serve `index.html`; otherwise deep links such as project detail routes will 404
-on direct load.
+For production AI integrations, use a server-side or serverless proxy to protect sensitive credentials.
+
+For security guidance or to report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Deployment
+
+MotionFolio can be deployed to any static hosting provider that supports Vite production builds, including:
+
+- [Vercel](https://vercel.com/)
+- [Netlify](https://www.netlify.com/)
+- [Cloudflare Pages](https://pages.cloudflare.com/)
+- [GitHub Pages](https://pages.github.com/)
+
+Deploy the generated `build/` directory.
+
+### SPA Routing Configuration
+
+MotionFolio uses client-side routing. Configure your hosting provider to rewrite or redirect application routes to `index.html`.
+
+Without a proper SPA fallback, directly accessing nested routes, such as project detail pages, may result in a `404` error.
 
 ## Troubleshooting
 
-- **AI not responding:** check `.env`, confirm the API key is set, then restart the dev
-  server.
-- **Commands work but AI fails:** usually a missing/invalid key, rate limit, or network
-  issue.
-- **Build not where expected:** output is in `build/`, not `dist/`.
-- **GitHub stats empty:** likely public API rate limiting.
+| Issue | Possible Solution |
+| --- | --- |
+| AI assistant is not responding | Check your `.env` file, verify the API key, and restart the development server |
+| Local commands work but AI chat fails | Check for an invalid API key, rate limits, or network issues |
+| Production build output is missing | Check the `build/` directory instead of `dist/` |
+| GitHub statistics are empty | The public API may be rate-limited |
+| Project detail routes return `404` | Configure an SPA rewrite or fallback to `index.html` |
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Firdaus Zickrian.
-#   r i z k y p o r t o f o l i o . g i t h u b . i o  
- 
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Rizky Dwi Isniyanto.
