@@ -274,4 +274,4 @@ Without a proper SPA fallback, directly accessing nested routes, such as project
 
 This project is licensed under the [MIT License](LICENSE).
 
-Copyright (c) 2026 Rizky Dwi Isniyanto.
+Copyright (c) 2026.
